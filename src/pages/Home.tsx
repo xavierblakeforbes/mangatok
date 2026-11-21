@@ -2,14 +2,11 @@ import { useState } from 'react';
 import { getTopManga } from "../api/MangaAPI";
 import { Manga } from "../types/Manga";
 import { useEffect } from "react";
-import { getReviews } from '../api/ReviewAPI';
-import { Review } from '../types/Review';
+
 import "./Home.css"
 const Home = () =>  {
     const top :Manga[] = []
-    const reviews : Review[] = []
     const[topManga,updateTopManga] = useState(top)
-    const [sampleReviews ,updateSampleReviews] = useState(reviews)
 
     // Test GET  useEffect( () => {async function getreview () {const review = await getReviews(1234); console.log(review)} getreview()},[])
 
@@ -18,8 +15,7 @@ const Home = () =>  {
         {updateTopManga(await getTopManga())} fetchTop()
     }, [])
 
-    useEffect( () => {async function getSampleReviews () {updateSampleReviews(await getReviews(1234))} getSampleReviews()} ,[])
-    console.log (sampleReviews)
+    
     return (
         <div className="home-page">
         <h1 className="home-title">Mangatok</h1>

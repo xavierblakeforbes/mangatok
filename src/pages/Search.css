@@ -78,3 +78,235 @@
     object-fit: cover;
     border-radius: 0;
 }
+
+
+/* Manga details section */
+.manga-details {
+    margin: 30px auto;
+    padding: 30px;
+    max-width: 900px;
+    background: #151923;
+    border: 1px solid #29344a;
+    border-radius: 16px;
+    color: #f1f5f9;
+}
+
+.manga-details h2 {
+    color: #8ab4f8;
+    margin-bottom: 20px;
+}
+
+/* Reviews section */
+.manga-details .review-card {
+    background: #202838;
+    border: 1px solid #34435c;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 16px 0;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.review-card:hover {
+    transform: translateY(-3px);
+    border-color: #6b9bea;
+}
+
+.review-card h3 {
+    color: #a8c7fa;
+    margin: 0 0 8px;
+}
+
+.review-card p {
+    color: #d1d5db;
+    margin: 7px 0;
+    line-height: 1.5;
+}
+
+.review-card p:last-child {
+    color: #facc15;
+    font-weight: 600;
+}
+
+/* New review form */
+.manga-details form {
+    margin: 30px auto 0;
+    padding: 25px;
+    max-width: 600px;
+    background: #202838;
+    border: 1px solid #34435c;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.manga-details form h3 {
+    color: #8ab4f8;
+    margin: 0 0 5px;
+}
+
+.manga-details form input,
+.manga-details form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: #111827;
+    border: 1px solid #3b4b63;
+    border-radius: 8px;
+    color: #f1f5f9;
+    font: inherit;
+    outline: none;
+}
+
+.manga-details form input:focus,
+.manga-details form textarea:focus {
+    border-color: #8ab4f8;
+    box-shadow: 0 0 0 2px rgba(138, 180, 248, 0.15);
+}
+
+.manga-details form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.manga-details form input::placeholder,
+.manga-details form textarea::placeholder {
+    color: #8492a6;
+}
+
+/* Star rating */
+.star-rating {
+    display: flex;
+    gap: 6px;
+}
+
+.star-rating button {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.star-rating button:hover {
+    transform: scale(1.2);
+}
+
+/* Submit button */
+.manga-details form button[type="submit"] {
+    padding: 12px;
+    background: #477bd1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.manga-details form button[type="submit"]:hover {
+    background: #6195ed;
+}
+
+
+
+
+.review-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.review-modal {
+    position: relative;
+    width: 90%;
+    max-width: 600px;
+    max-height: 85vh;
+    overflow-y: auto;
+
+    background: #151923;
+    border: 1px solid #34435c;
+    border-radius: 16px;
+    padding: 30px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+.review-modal form {
+    margin: 0;
+    max-width: none;
+    border: none;
+    padding: 10px 0 0;
+    background: transparent;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: #aab7ca;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.close-modal:hover {
+    color: white;
+}
+
+
+.manga-details-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 900;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.manga-details {
+    width: 100%;
+    max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 0;
+}
+
+
+.manga-details {
+    position: relative;
+}
+
+.close-manga-details {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #aab7ca;
+    font-size: 32px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.close-manga-details:hover {
+    color: white;
+    transform: scale(1.15);
+}

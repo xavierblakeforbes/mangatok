@@ -17,3 +17,10 @@ export async function searchManga(query : string): Promise<Manga[]> {
     const data : APIResponse = await response.json()
     return data.data
 }
+
+export async function getManga(key : number): Promise<Manga> {
+    const response = await fetch(`https://api.tenrai.org/v1/manga?type=manga&ids=${[key]}`)
+    if(!response.ok){throw new Error (`error ${response.status}`)}
+    const data : APIResponse = await response.json()
+    return data.data[0]
+}

@@ -6,6 +6,7 @@ type Review = {
     content: string;
     stars: 1 | 2 | 3 | 4 | 5;
     datePosted: string;
+    userId: string
 }
 type Analysis = {
     title: string 

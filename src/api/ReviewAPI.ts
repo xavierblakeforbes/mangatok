@@ -1,4 +1,4 @@
-import { Review } from "../types/Review";
+import { Review } from "../../shared-types/Review";
 import axios from "axios";
 
 

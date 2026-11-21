@@ -34,7 +34,7 @@ function App() {
     {
         match(currentPage)
     .with("Home", () => <Home />)
-    .with("Search", () => <Search />).with("Profile", () => <Profile />)
+    .with("Search", () => <Search user={user}/>).with("Profile", () => <Profile />)
     .exhaustive()
     }
     </div>
