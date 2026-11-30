@@ -1,5 +1,6 @@
 import { auth } from "../../server/firebase";
 import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { addProfiletoDB } from "../../server/firebaseUtils";
 
 const provider = new GoogleAuthProvider();
 
@@ -9,6 +10,7 @@ export const signIn = async () => {
     const credential = GoogleAuthProvider.credentialFromResult(result);
     const token = credential?.accessToken;
     const user = result.user;
+    await addProfiletoDB(user)
 
     return { token, user };
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

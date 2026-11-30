@@ -29,3 +29,12 @@ export async function deleteReview(id : string) : Promise <boolean> {
     if(response.data){return true}
     return false;
 }
+
+export async function getReviewsByUser(userId: string): Promise<Review[]> {
+    const response = await axios.get("http://localhost:8080/reviews", {
+        params: { userId }
+    });
+
+    const data: Review[] = response.data;
+    return data;
+}

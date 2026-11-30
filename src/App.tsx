@@ -33,7 +33,7 @@ function App() {
     </header>
     {
         match(currentPage)
-    .with("Home", () => <Home />)
+    .with("Home", () => <Home user={user} />)
     .with("Search", () => <Search user={user}/>).with("Profile", () => <Profile />)
     .exhaustive()
     }

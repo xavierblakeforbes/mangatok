@@ -109,27 +109,53 @@
     border-radius: 8px;
 }
 
-/* Reviews and analyses */
+
+/* Reviews */
 .profile-posts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
     width: 100%;
-    margin-top: 30px;
+    margin-top: 35px;
+    padding: 25px;
+    background-color: #222B3A;
+    border: 1px solid #303D51;
+    border-radius: 16px;
+    box-sizing: border-box;
 }
 
 .profile-post-column {
-    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
     color: #E5EAF2;
+    font-size: 22px;
+    font-weight: bold;
 }
 
 .post-card {
-    padding: 20px;
-    margin: 15px 0;
+    padding: 20px 24px;
     border: 1px solid #39475D;
     border-radius: 12px;
     background-color: #2C384B;
     color: #E5EAF2;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.post-card:hover {
+    border-color: #527DCE;
+    transform: translateY(-2px);
+}
+
+.post-card h2 {
+    color: #C5D2FF;
+    font-size: 19px;
+    margin: 0 0 12px 0;
+}
+
+.post-card h3 {
+    color: #D1D6E2;
+    font-size: 15px;
+    font-weight: normal;
+    line-height: 1.6;
+    margin: 0;
 }
 
 /* Accent styling */
@@ -137,7 +163,7 @@
     color: #527DCE;
 }
 
-.profile-page button {
+.profile-page > button {
     background-color: #527DCE;
     color: #FFFFFF;
     border: none;
@@ -150,5 +176,17 @@
     background-color: #426BB5;
 }
 
+.favorite-card,
+.profile-top-manga {
+    cursor: pointer;
+}
 
+.favorite-card:hover {
+    transform: translateY(-5px);
+    transition: transform 0.2s ease;
+}
 
+.profile-top-manga:hover {
+    border-color: #527DCE;
+    transition: border-color 0.2s ease;
+}

@@ -14,5 +14,14 @@ type Analysis = {
     mangaId: number
     datePosted: string
 }
+type UserProfile = {
+    userId: string;
+    username: string;
+    pfp: string | null;
+    favorites: string[]; // Manga IDs
+    topManga: string | null; // Manga ID
+}
+export type {UserProfile}
+
 export type {Review}
 export type {Analysis}

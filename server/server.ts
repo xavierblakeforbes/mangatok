@@ -1,7 +1,6 @@
 import express from 'express';
 import cors from 'cors'
-import { fetchReviews,deleteReviewFromDB,updateReviewFromDB,addReviewToDB } from './firebaseUtils';
-
+import { fetchReviews, fetchReviewsByUser, deleteReviewFromDB, updateReviewFromDB, addReviewToDB } from './firebaseUtils';
 
 
 
@@ -16,11 +15,26 @@ app.get('/', (req, res) => {
 });
 
 
-app.get("/reviews", async (req, res) => {
+
+
+  app.get("/reviews", async (req, res) => {
   try {
-    const { mangaID } = req.query;
-    const reviews = await fetchReviews(Number (mangaID));
-    res.json(reviews);
+    const { mangaID, userId } = req.query;
+
+    if (mangaID) {
+      const reviews = await fetchReviews(Number(mangaID));
+      res.json(reviews);
+      return;
+    }
+
+    if (userId) {
+      const reviews = await fetchReviewsByUser(String(userId));
+      res.json(reviews);
+      return;
+    }
+
+    res.status(400).json({ error: "Missing mangaID or userId" });
+
   } catch (e: unknown) {
     res.status(500).json({ error: e });
   }

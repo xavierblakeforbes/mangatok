@@ -61,3 +61,12 @@
     margin-top: 10px;
     color: #AAB6C8;
 }
+
+.manga-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.manga-card:hover {
+    transform: translateY(-5px);
+}

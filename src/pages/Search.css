@@ -1,3 +1,4 @@
+
 .search-page {
     width: 100%;
     min-height: 100vh;
@@ -79,12 +80,31 @@
     border-radius: 0;
 }
 
+/* Manga Details Overlay */
+.manga-details-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 25px;
+    box-sizing: border-box;
+}
 
-/* Manga details section */
+/* Manga Details Container */
 .manga-details {
-    margin: 30px auto;
-    padding: 30px;
+    position: relative;
+    width: 100%;
     max-width: 900px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 30px;
     background: #151923;
     border: 1px solid #29344a;
     border-radius: 16px;
@@ -96,7 +116,7 @@
     margin-bottom: 20px;
 }
 
-/* Reviews section */
+/* Reviews Section */
 .manga-details .review-card {
     background: #202838;
     border: 1px solid #34435c;
@@ -127,7 +147,7 @@
     font-weight: 600;
 }
 
-/* New review form */
+/* New Review Form */
 .manga-details form {
     margin: 30px auto 0;
     padding: 25px;
@@ -174,7 +194,7 @@
     color: #8492a6;
 }
 
-/* Star rating */
+/* Star Rating */
 .star-rating {
     display: flex;
     gap: 6px;
@@ -192,7 +212,7 @@
     transform: scale(1.2);
 }
 
-/* Submit button */
+/* Submit Button */
 .manga-details form button[type="submit"] {
     padding: 12px;
     background: #477bd1;
@@ -209,91 +229,7 @@
     background: #6195ed;
 }
 
-
-
-
-.review-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    z-index: 9999;
-}
-
-.review-modal {
-    position: relative;
-    width: 90%;
-    max-width: 600px;
-    max-height: 85vh;
-    overflow-y: auto;
-
-    background: #151923;
-    border: 1px solid #34435c;
-    border-radius: 16px;
-    padding: 30px;
-
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    box-sizing: border-box;
-}
-
-.review-modal form {
-    margin: 0;
-    max-width: none;
-    border: none;
-    padding: 10px 0 0;
-    background: transparent;
-}
-
-.close-modal {
-    position: absolute;
-    top: 12px;
-    right: 18px;
-    background: none;
-    border: none;
-    color: #aab7ca;
-    font-size: 30px;
-    cursor: pointer;
-}
-
-.close-modal:hover {
-    color: white;
-}
-
-
-.manga-details-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.8);
-    backdrop-filter: blur(5px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 900;
-    padding: 25px;
-    box-sizing: border-box;
-}
-
-.manga-details {
-    width: 100%;
-    max-width: 900px;
-    max-height: 85vh;
-    overflow-y: auto;
-    margin: 0;
-}
-
-
-.manga-details {
-    position: relative;
-}
-
+/* Close Button */
 .close-manga-details {
     position: absolute;
     top: 15px;
@@ -309,4 +245,49 @@
 .close-manga-details:hover {
     color: white;
     transform: scale(1.15);
+}
+
+/* Favorites Button */
+.Favorites {
+    background-color: #252b38;
+    color: #8fa8ff;
+    border: 1px solid #5269a8;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin: 8px;
+}
+
+.Favorites:hover {
+    background-color: #354466;
+    border-color: #8fa8ff;
+    transform: scale(1.05);
+}
+
+/* Top Manga Button */
+.Top {
+    background-color: #252b38;
+    color: #c5d2ff;
+    border: 1px solid #5269a8;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin: 8px;
+}
+
+.Top:hover {
+    background-color: #354466;
+    border-color: #8fa8ff;
+    transform: translateY(-2px);
+}
+
+.Favorites:focus-visible,
+.Top:focus-visible {
+    outline: 2px solid #8fa8ff;
+    outline-offset: 3px;
 }
