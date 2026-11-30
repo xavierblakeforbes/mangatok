@@ -1,5 +1,6 @@
 
-A Trends in Web Development Final Project.
-Xavier Blake-Forbes
+[A Manga Reviewing Website
+Xavier Blake-Forbes] 
+(https://mangatok-mu.vercel.app/)
 
 
